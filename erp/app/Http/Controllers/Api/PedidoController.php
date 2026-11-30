@@ -94,7 +94,7 @@ class PedidoController extends Controller
                 : 0.0;
 
             $pedido = Pedido::create([
-                'codigo' => 'TMP-'.uniqid(),
+                'codigo' => Pedido::codigoNuevo(),
                 'cliente_nombre' => $datos['nombre'],
                 'cliente_correo' => $datos['correo'],
                 'cliente_telefono' => $datos['telefono'],
@@ -110,9 +110,6 @@ class PedidoController extends Controller
                 'total' => round($subtotal + $envio, 2),
                 'notas' => $datos['notas'] ?? null,
             ]);
-
-            // El código definitivo sale del id: JBL-000007.
-            $pedido->update(['codigo' => Pedido::codigoPara($pedido->id)]);
 
             foreach ($lineas as $linea) {
                 $pedido->items()->create([

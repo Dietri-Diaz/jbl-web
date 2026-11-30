@@ -27,6 +27,18 @@ python -m http.server 5500
 
 Tienda: <http://127.0.0.1:5500> · Panel del ERP: <http://127.0.0.1:8000>
 
+### Con Docker (todo en un comando)
+
+Con Docker Desktop encendido, sin instalar PHP ni MySQL:
+
+```
+docker compose up -d --build
+```
+
+Levanta tres contenedores: la tienda (<http://localhost:5500>), el ERP
+(<http://localhost:8000>) y la base de datos MariaDB, ya con el catálogo y los
+datos de demostración. Detalle en [`docs/wiki/Contenedores.md`](docs/wiki/Contenedores.md).
+
 ## Tecnologías
 
 | Capa | Tecnología |
@@ -61,7 +73,7 @@ producto por pedido.
 
 | Situación | Qué usa la tienda | Qué pasa con el pedido |
 |-----------|-------------------|------------------------|
-| El ERP responde a `GET /api/catalogo` en menos de 2,5 segundos | Los datos del ERP: precios y stock al día | Se registra en la base de datos con un código `JBL-000001` y descuenta el stock |
+| El ERP responde a `GET /api/catalogo` en menos de 2,5 segundos | Los datos del ERP: precios y stock al día | Se registra en la base de datos con un código `JBL-7K2QMX` y descuenta el stock |
 | El ERP no responde o no hay ERP configurado | La copia estática `data/catalogo.js` | Es un pedido de demostración: se guarda solo en el navegador, con un código `DEMO-xxxxxx` |
 
 La tienda busca el ERP en `http://127.0.0.1:8000` únicamente cuando se abre en
@@ -194,7 +206,7 @@ quedarán etiquetados como `v2.0.0`.
 ## Documentación
 
 - [`erp/README.md`](erp/README.md): instalación y uso del ERP, y detalle de la API.
-- [`docs/wiki/`](docs/wiki/): arquitectura, instalación, base de datos, flujo de trabajo, CI/CD y despliegue.
+- [`docs/wiki/`](docs/wiki/): arquitectura, instalación, base de datos, flujo de trabajo, CI/CD, despliegue y contenedores.
 - [`docs/tercer-avance.md`](docs/tercer-avance.md): guía del tercer avance del curso.
 
 ## Curso

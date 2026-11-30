@@ -13,3 +13,8 @@ url-despliegue.txt
 # De docs/ solo se publica la página de créditos, que la landing enlaza.
 docs/*
 !docs/creditos-imagenes.md
+
+# Docker es para ejecutar el sistema en la PC, no se publica.
+docker
+docker-compose.yml
+.dockerignore

@@ -66,9 +66,24 @@ class Pedido extends Model
         return in_array($estado, $this->siguientesEstados(), true);
     }
 
-    /** Código legible a partir del id: 7 -> "JBL-000007". */
-    public static function codigoPara(int $id): string
+    /** Letras y números del código, sin los que se confunden (0/O, 1/I/L). */
+    private const ALFABETO = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+
+    /**
+     * Código nuevo para un pedido, por ejemplo "JBL-7K2QMX".
+     *
+     * Es aleatorio a propósito: con un número correlativo (JBL-000007) cualquiera
+     * podía adivinar los códigos de los demás pedidos.
+     */
+    public static function codigoNuevo(): string
     {
-        return 'JBL-'.str_pad((string) $id, 6, '0', STR_PAD_LEFT);
+        do {
+            $codigo = 'JBL-';
+            for ($i = 0; $i < 6; $i++) {
+                $codigo .= self::ALFABETO[random_int(0, strlen(self::ALFABETO) - 1)];
+            }
+        } while (self::where('codigo', $codigo)->exists());
+
+        return $codigo;
     }
 }
