@@ -12,6 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // En la nube el ERP queda detrás de un proxy que atiende el HTTPS.
+        // Se confía en sus cabeceras para que los enlaces salgan con https.
+        $middleware->trustProxies(at: '*');
+
         // Quien no inició sesión va al login; quien ya la inició, al panel.
         $middleware->redirectGuestsTo('/login');
         $middleware->redirectUsersTo('/panel');

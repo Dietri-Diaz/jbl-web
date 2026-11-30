@@ -17,3 +17,4 @@ erp/storage/framework/sessions/*
 erp/storage/framework/views/*
 *.tar.gz
 erp/bootstrap/cache/*.php
+erp/database/*.sqlite
