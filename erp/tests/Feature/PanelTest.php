@@ -89,7 +89,7 @@ class PanelTest extends TestCase
         $subtotal = $producto->precioFinal() * $cantidad;
 
         $pedido = Pedido::create([
-            'codigo' => 'TMP-'.uniqid(),
+            'codigo' => Pedido::codigoNuevo(),
             'cliente_nombre' => 'Ana Torres',
             'cliente_correo' => 'ana@example.com',
             'cliente_telefono' => '987654321',
@@ -100,7 +100,6 @@ class PanelTest extends TestCase
             'envio' => 0,
             'total' => $subtotal,
         ]);
-        $pedido->update(['codigo' => Pedido::codigoPara($pedido->id)]);
 
         $pedido->items()->create([
             'producto_id' => $producto->id,
@@ -232,7 +231,7 @@ class PanelTest extends TestCase
     public function test_las_exportaciones_son_csv_con_bom_y_punto_y_coma(): void
     {
         $producto = $this->producto(['nombre' => 'JBL Charge 5']);
-        $this->pedido($producto);
+        $pedido = $this->pedido($producto);
         $this->actingAs($this->usuario('admin'));
 
         $productos = $this->get('/panel/productos/exportar')->assertOk()->streamedContent();
@@ -241,7 +240,7 @@ class PanelTest extends TestCase
 
         $pedidos = $this->get('/panel/pedidos/exportar')->assertOk()->streamedContent();
         $this->assertStringStartsWith("\xEF\xBB\xBF", $pedidos);
-        $this->assertStringContainsString('JBL-000001;', $pedidos);
+        $this->assertStringContainsString($pedido->codigo.';', $pedidos);
 
         $movimientos = $this->get('/panel/inventario/movimientos/exportar')->assertOk()->streamedContent();
         $this->assertStringContainsString('Venta;-2;8;', $movimientos);

@@ -81,7 +81,7 @@ class DemoSeeder extends Seeder
             };
 
             $pedido = new Pedido([
-                'codigo' => 'TMP-'.$n,
+                'codigo' => Pedido::codigoNuevo(),
                 'cliente_nombre' => $cliente[0],
                 'cliente_correo' => $cliente[1],
                 'cliente_telefono' => $cliente[2],
@@ -97,7 +97,6 @@ class DemoSeeder extends Seeder
             $pedido->created_at = $cuando;
             $pedido->updated_at = $cuando;
             $pedido->save();
-            $pedido->update(['codigo' => Pedido::codigoPara($pedido->id)]);
 
             foreach ($lineas as $linea) {
                 $producto = $linea['producto'];

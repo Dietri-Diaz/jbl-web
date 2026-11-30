@@ -82,7 +82,7 @@ Abrir http://127.0.0.1:8000 e ingresar con una de las cuentas de demostración:
 
 Con el ERP encendido y la tienda en el puerto 5500:
 
-1. En la tienda, agregar productos al carrito y finalizar la compra. La confirmación muestra un código `JBL-0000NN`.
+1. En la tienda, agregar productos al carrito y finalizar la compra. La confirmación muestra un código `JBL-7K2QMX`.
 2. En el panel, abrir **Pedidos**: el pedido nuevo aparece como Pendiente, y en **Movimientos** está la venta que descontó el stock.
 3. Cambiar el estado del pedido en el panel.
 4. En la tienda, abrir `pedido.html` y escribir el código y el correo: se ve el estado nuevo.
