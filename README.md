@@ -73,7 +73,7 @@ producto por pedido.
 
 | Situación | Qué usa la tienda | Qué pasa con el pedido |
 |-----------|-------------------|------------------------|
-| El ERP responde a `GET /api/catalogo` en menos de 2,5 segundos | Los datos del ERP: precios y stock al día | Se registra en la base de datos con un código `JBL-000001` y descuenta el stock |
+| El ERP responde a `GET /api/catalogo` en menos de 2,5 segundos | Los datos del ERP: precios y stock al día | Se registra en la base de datos con un código `JBL-7K2QMX` y descuenta el stock |
 | El ERP no responde o no hay ERP configurado | La copia estática `data/catalogo.js` | Es un pedido de demostración: se guarda solo en el navegador, con un código `DEMO-xxxxxx` |
 
 La tienda busca el ERP en `http://127.0.0.1:8000` únicamente cuando se abre en

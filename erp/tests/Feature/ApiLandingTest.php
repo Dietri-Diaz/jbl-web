@@ -110,7 +110,7 @@ class ApiLandingTest extends TestCase
         ]));
 
         $respuesta->assertStatus(201)
-            ->assertJsonPath('codigo', 'JBL-000001')
+            ->assertJsonPath('codigo', fn ($codigo) => preg_match('/^JBL-[2-9A-HJKMNP-Z]{6}$/', $codigo) === 1)
             ->assertJsonPath('estado', 'pendiente')
             ->assertJsonPath('subtotal', 200)
             // json_encode escribe 12.0 como 12: por eso se compara como número.
@@ -119,7 +119,7 @@ class ApiLandingTest extends TestCase
             ->assertJsonCount(1, 'items');
 
         $pedido = Pedido::firstOrFail();
-        $this->assertSame('JBL-000001', $pedido->codigo);
+        $this->assertSame($respuesta->json('codigo'), $pedido->codigo);
 
         // El stock bajó y quedó el movimiento de venta ligado al pedido.
         $this->assertSame(8, $producto->fresh()->stock);

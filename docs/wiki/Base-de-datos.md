@@ -225,7 +225,7 @@ El índice único de `slug` se llama `parlantes_slug_unique`: la tabla nació co
 | Campo | Tipo | Restricción | Descripción |
 |-------|------|-------------|-------------|
 | id | BIGINT UNSIGNED | PK, autoincremental | Identificador del pedido |
-| codigo | VARCHAR(20) | NOT NULL, UNIQUE | Código que recibe el cliente, por ejemplo `JBL-000007` |
+| codigo | VARCHAR(20) | NOT NULL, UNIQUE | Código que recibe el cliente, por ejemplo `JBL-7K2QMX` |
 | cliente_nombre | VARCHAR(80) | NOT NULL | Nombre del cliente |
 | cliente_correo | VARCHAR(120) | NOT NULL, índice | Correo del cliente; se pide para el seguimiento |
 | cliente_telefono | VARCHAR(20) | NOT NULL | Celular del cliente |

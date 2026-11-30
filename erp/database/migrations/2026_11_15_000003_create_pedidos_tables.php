@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('pedidos', function (Blueprint $table) {
             $table->id();
-            $table->string('codigo', 20)->unique();              // JBL-000001
+            $table->string('codigo', 20)->unique();              // JBL-7K2QMX (aleatorio)
             $table->string('cliente_nombre', 80);
             $table->string('cliente_correo', 120)->index();
             $table->string('cliente_telefono', 20);

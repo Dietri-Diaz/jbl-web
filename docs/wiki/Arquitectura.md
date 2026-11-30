@@ -58,7 +58,7 @@ flowchart TD
 | Cuándo ocurre | El ERP está encendido y responde a tiempo | El ERP está apagado, no responde o no hay una dirección configurada (sitio publicado en Vercel) |
 | Catálogo, precios y stock | Los de la base de datos, al día | Los de `data/catalogo.js`, tal como estaban cuando se generó |
 | Carrito | En el navegador (`localStorage`) | En el navegador (`localStorage`) |
-| Pedido | Se envía a `POST /api/pedidos`: queda en la base, descuenta stock y recibe un código `JBL-000001` | De demostración: se guarda solo en el navegador con un código `DEMO-xxxxxx` y no aparece en el panel |
+| Pedido | Se envía a `POST /api/pedidos`: queda en la base, descuenta stock y recibe un código `JBL-7K2QMX` | De demostración: se guarda solo en el navegador con un código `DEMO-xxxxxx` y no aparece en el panel |
 | Seguimiento del pedido | Consulta `GET /api/pedidos/{codigo}?correo=` | No disponible: la página lo avisa |
 | Formulario de contacto | Envía a `POST /api/mensajes`; el mensaje llega al panel | No disponible: el formulario lo avisa |
 
