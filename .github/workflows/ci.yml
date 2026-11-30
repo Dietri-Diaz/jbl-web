@@ -53,3 +53,28 @@ jobs:
 
       - name: Ejecutar las pruebas
         run: php artisan test
+
+  contenedores:
+    name: Contenedores (imágenes de Docker)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Construir las imágenes de la tienda y del ERP
+        run: docker compose build
+
+      - name: Levantar el sistema y comprobar que responde
+        run: |
+          docker compose up -d
+          for intento in $(seq 1 30); do
+            if curl -fs http://localhost:8000/api/catalogo > /dev/null; then break; fi
+            sleep 3
+          done
+          curl -fs http://localhost:8000/api/catalogo > /dev/null
+          curl -fs http://localhost:5500/index.html > /dev/null
+          docker compose ps
+
+      - name: Apagar
+        if: always()
+        run: docker compose down -v

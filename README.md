@@ -27,6 +27,18 @@ python -m http.server 5500
 
 Tienda: <http://127.0.0.1:5500> · Panel del ERP: <http://127.0.0.1:8000>
 
+### Con Docker (todo en un comando)
+
+Con Docker Desktop encendido, sin instalar PHP ni MySQL:
+
+```
+docker compose up -d --build
+```
+
+Levanta tres contenedores: la tienda (<http://localhost:5500>), el ERP
+(<http://localhost:8000>) y la base de datos MariaDB, ya con el catálogo y los
+datos de demostración. Detalle en [`docs/wiki/Contenedores.md`](docs/wiki/Contenedores.md).
+
 ## Tecnologías
 
 | Capa | Tecnología |
@@ -194,7 +206,7 @@ quedarán etiquetados como `v2.0.0`.
 ## Documentación
 
 - [`erp/README.md`](erp/README.md): instalación y uso del ERP, y detalle de la API.
-- [`docs/wiki/`](docs/wiki/): arquitectura, instalación, base de datos, flujo de trabajo, CI/CD y despliegue.
+- [`docs/wiki/`](docs/wiki/): arquitectura, instalación, base de datos, flujo de trabajo, CI/CD, despliegue y contenedores.
 - [`docs/tercer-avance.md`](docs/tercer-avance.md): guía del tercer avance del curso.
 
 ## Curso
