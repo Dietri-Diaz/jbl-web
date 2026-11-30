@@ -18,9 +18,12 @@ window.JBL = (() => {
   // servidor: en Vercel o abriendo el archivo con doble clic. Si el ERP
   // responde, sus datos reemplazan a la copia: precios y stock al día.
 
-  // En la nube no hay ERP en 127.0.0.1: solo se busca ahí en la propia PC.
+  // En la propia PC el ERP está en 127.0.0.1 (XAMPP o contenedores). El sitio
+  // publicado usa el ERP desplegado en Render. Si ese servicio está dormido y
+  // no responde a tiempo, la tienda sigue con la copia estática.
   const ES_LOCAL = ['localhost', '127.0.0.1', ''].includes(location.hostname);
-  const ERP_URL = document.documentElement.dataset.erp || (ES_LOCAL ? 'http://127.0.0.1:8000' : '');
+  const ERP_NUBE = 'https://jbl-web.onrender.com';
+  const ERP_URL = document.documentElement.dataset.erp || (ES_LOCAL ? 'http://127.0.0.1:8000' : ERP_NUBE);
   const ESPERA_MAXIMA_MS = 2500;
 
   let catalogo = window.JBL_CATALOGO || { tienda: {}, categorias: [], productos: [] };
