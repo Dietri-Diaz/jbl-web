@@ -1,0 +1,19 @@
+# Lo que no entra en las imágenes de Docker.
+.git
+.github
+.vercel
+jenkins
+trabajo
+database
+scripts
+node_modules
+erp/vendor
+erp/node_modules
+erp/.env
+erp/public/uploads
+erp/storage/logs/*.log
+erp/storage/framework/cache/data/*
+erp/storage/framework/sessions/*
+erp/storage/framework/views/*
+*.tar.gz
+erp/bootstrap/cache/*.php

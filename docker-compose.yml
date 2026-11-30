@@ -1,0 +1,72 @@
+# JBL Web completo en contenedores: tienda + ERP + base de datos.
+#
+#   docker compose up -d --build     levanta todo
+#   docker compose ps                muestra el estado
+#   docker compose logs -f erp       sigue el arranque del ERP
+#   docker compose down              apaga (los datos quedan en los volúmenes)
+#   docker compose down -v           apaga y borra los datos
+#
+#   Tienda: http://localhost:5500
+#   ERP:    http://localhost:8000   (admin@jbl.pe / admin123)
+#
+# Las claves de este archivo son de demostración. En un servidor real se
+# pasan por variables de entorno o secretos, nunca dentro del repositorio.
+services:
+  db:
+    image: mariadb:10.11
+    container_name: jbl-db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: jbl_erp
+      MARIADB_USER: jbl
+      MARIADB_PASSWORD: jbl_demo
+      MARIADB_ROOT_PASSWORD: raiz_demo
+      TZ: America/Lima
+    volumes:
+      - jbl_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  erp:
+    build:
+      context: .
+      dockerfile: docker/erp.Dockerfile
+    image: jbl-erp:2.1
+    container_name: jbl-erp
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:80"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8000
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: jbl_erp
+      DB_USERNAME: jbl
+      DB_PASSWORD: jbl_demo
+      TZ: America/Lima
+    volumes:
+      - jbl_fotos:/var/www/html/public/uploads   # fotos subidas desde el panel
+
+  tienda:
+    build:
+      context: .
+      dockerfile: docker/tienda.Dockerfile
+    image: jbl-tienda:2.1
+    container_name: jbl-tienda
+    restart: unless-stopped
+    depends_on:
+      - erp
+    ports:
+      - "5500:80"
+
+volumes:
+  jbl_db:
+  jbl_fotos:
